@@ -1,77 +1,32 @@
 ## ELI5
 
-<!-- Simple high-level explanation, in plain language. No jargon. -->
-
-## What Changed
-
-<!-- Describe the change clearly and keep scope tight. Cover the before and after as the user experiences it, and the mechanism you changed — not just the symptom. -->
-
-## Why
-
-<!-- What problem does this solve, and why is this approach better than the alternatives you considered? -->
-
-## Linked Issue
-
-_If you do not have one and are an outside contributor, your PR **will** be ignored. Refs is not sufficient. Link an actual issue_
-<!-- Link the issue this PR addresses, there should ALWAYS be one (for outside contributors) -->
-<!-- SPECIAL CASE: If you are a maintainer (member of stablyai org) AVOID opening needless issues. Only attach pre-existing ones -->
+<!-- 1-3 plain sentences: what a user saw before and what they see now. No jargon, no file names. -->
 
 Fixes #
+<!-- Outside contributors: link a real issue (`Refs` is not enough) or the PR will be ignored. Maintainers: link only a pre-existing issue, otherwise delete this line. -->
 
-## Visual Proof
+## What and why
 
-<!-- REQUIRED for UI / behavior changes. Please attach a BEFORE and AFTER that can easily be tabbed/switched. Use videos for when appropriate over screenshots -->
-<!-- If there is truly no visual or interaction change, write exactly: `N/A` and briefly say why. -->
-<!-- For attachments NEVER add directly to the PR files (do not commit to files), use `gh image` extension or drag + drop (works for any attachment) -->
+<!-- The mechanism you changed and why this approach beats the alternatives. Do not repeat the ELI5. -->
 
 ## Testing
 
-<!-- How did you verify this? Steps a reviewer can follow. Which platforms did you actually test (macOS / Linux / Windows / SSH)? -->
+<!-- UI or behavior change: BEFORE and AFTER screenshots or video (drag and drop or `gh image`; never commit them). Otherwise write exactly `N/A` and a brief reason. -->
+Visual:
 
-- [ ] I manually tested these changes locally
-- [ ] Automated tests added/updated, or explained why not below
-- [ ] Every added test fails without this change and avoids the [test anti-patterns](https://github.com/stablyai/orca/blob/main/docs/agents-md-refs/test-antipatterns.md)
+<!-- What you ran, on which platforms (macOS / Linux / Windows / SSH), and whether you tested by hand. Each new test must fail without this change: docs/agents-md-refs/test-antipatterns.md -->
 
 ## Performance
 
-<!-- Required. Does this change make anything run more often, do more work, or use more memory? Consider:
-- Hot paths: startup, rendering, typing, terminal output, IPC, polling
-- Disk reads and writes, git and other subprocesses
-- Scale: many chats, projects, worktrees or files, and very large ones
-- How you measured it, or how you reasoned about it
-- The trade-off, if any, and why it is worth it
-If you find a real performance problem, fix it in this PR rather than only describing it.
-Most PRs need one line: finish the sentence below, e.g. "None, because this only runs when the settings page opens." -->
+<!-- Does anything run more often, do more work, or use more memory (startup, rendering, typing, terminal output, IPC, polling, disk, subprocesses, scale)? Fix real problems here. Most PRs need one line. -->
 
 None, because
 
-## Risk
+## Risk and review
 
-<!-- What could this break, and for whom? Name the riskiest part of the change and what users would see if it went wrong. Call out anything that crosses a boundary: saved data or settings, older paired phones or SSH servers, other platforms, agents, or performance. Say how to back it out: a plain revert, or what a revert would not undo. -->
+<!-- First line: **Low**, **Medium** or **High**, then what could break, for whom, and how to back it out. -->
+<!-- Then one bullet per area this change touches: cross-platform, SSH/remote, mobile, agent and integration compatibility, saved data and older clients, UI quality, security. End with one bullet: "Not affected: <the rest>, because <reason>." -->
 
-**Level:** <!-- Low, Medium, or High -->
+- [ ] **Agent skill upstream boundary:** not applicable, or this change copies or mechanically translates no upstream skill-installer source, tests, fixtures, registry entries, path tables, comments, or documentation.
 
-## AI Disclosure
-
-<!-- DO NOT FILL IN IF YOU ARE STABLYAI TEAM MEMBER (INTERNAL CONTRIBUTOR), IGNORE SECTION: -->
-<!-- Which AI model if anyone was used, please state the details -->
-
-## Review
-
-## Agent skill upstream boundary
-
-- [ ] Not applicable, or this change copies or mechanically translates no upstream skill-installer source, tests, fixtures, registry entries, path tables, comments, or documentation.
-
-## Notes
-
-Ensure no issues in: Security, Cross-platform support (Linux, Windows, Mac), Remote SSH, Mobile, general backwards compatibility, performance
-
-## Checklist
-
-- [ ] This PR is small and focused
-- [ ] I explained what changed and why (ELI5, the user-facing before/after, the mechanism, and why over the alternatives)
-- [ ] I stated the risk: what could break, for whom, and how to back it out
-- [ ] Before/after screenshots or videos attached for UI changes, or `N/A` with reason
-- [ ] Self-reviewed for correctness, security, and performance
-- [ ] Cross-platform, SSH/remote, and path/shortcut impact considered (or N/A)
-- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` pass (or CI will cover; local preferred)
+<!-- Outside contributors only: add a last line `AI: <model, and what it did>`. -->
